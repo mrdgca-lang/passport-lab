@@ -1,0 +1,24 @@
+<h1 class="mt-4">Admin</h1>
+<p class="lead mb-3">Welcome <%= user.name %></p>
+
+<p class="lead mb-3">Current Active Sessions</p>
+
+<ol>
+<% Object.entries(sessions).forEach(([sid, session]) => { %>
+    <li><strong>Session ID:</strong> <%= sid %><br>
+
+    <strong>User ID:</strong>
+    <%= session.passport?.user %>
+    <br>
+    <a href="/auth/revokeSession/<%= sid %>">Revoke Session</a>
+    <hr>
+    </li>
+<% }) %>
+</ol>
+
+
+
+
+
+
+<a href="/auth/logout" class="btn btn-secondary">Logout</a>
